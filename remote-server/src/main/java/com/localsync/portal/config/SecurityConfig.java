@@ -11,7 +11,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -39,11 +38,7 @@ public class SecurityConfig {
 
         // CSRF: disable for /api/** and admin login/logout
         http.csrf(csrf -> csrf
-                .ignoringRequestMatchers(
-                        new AntPathRequestMatcher("/api/**"),
-                        new AntPathRequestMatcher("/admin/login"),
-                        new AntPathRequestMatcher("/admin/logout")
-                )
+                .ignoringRequestMatchers("/api/**", "/admin/login", "/admin/logout")
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
         );
