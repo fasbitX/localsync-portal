@@ -16,7 +16,7 @@ localsync-portal/
 | Component | Technology |
 |-----------|-----------|
 | Local Client | Node.js, Express, Chokidar, Nodemailer, vanilla JS UI |
-| Remote Server | Java 17, Spring Boot 3.2, Spring Security 6, JPA |
+| Remote Server | Java 17, Spring Boot 4.2, Spring Security 7, JPA |
 | Databases | PostgreSQL on both local (`localsync_local`) and remote (`localsync_remote`) |
 
 ## Architecture
